@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday Latifa 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4f3 0%, #ddf0ff 50%, #fce4f3 100%);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .bubbles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .bubble { position: absolute; border-radius: 50%; animation: floatUp linear infinite; opacity: 0.5; }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10%  { opacity: 0.5; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+  }
+
+  .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .star { position: absolute; animation: twinkle ease-in-out infinite; opacity: 0; }
+  @keyframes twinkle {
+    0%,100% { opacity: 0; transform: scale(0.5); }
+    50%     { opacity: 1; transform: scale(1.3); }
+  }
+
+  .page {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  .page.hidden { display: none; }
+
+  .card {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 28px;
+    border: 2px solid rgba(255,182,220,0.45);
+    padding: 2.5rem 2rem;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(255,150,200,0.18);
+    animation: cardIn 0.7s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .emoji-big { font-size: 64px; display: block; margin-bottom: 0.4rem; animation: bounce 1.6s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  .title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, #f472b6, #93c5fd, #f472b6);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    animation: shimmer 3s linear infinite;
+    line-height: 1.2; margin-bottom: 0.2rem;
+  }
+  @keyframes shimmer { 0%{background-position:0% center} 100%{background-position:200% center} }
+
+  .name {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.7rem; color: #93c5fd;
+    text-shadow: 0 2px 12px rgba(147,197,253,0.5);
+    animation: pulse 2s ease-in-out infinite;
+    margin-bottom: 1.2rem;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+
+  .divider { display: flex; align-items: center; gap: 10px; margin: 0.8rem 0; color: #f9a8d4; font-size: 1.2rem; }
+  .divider-line { flex: 1; height: 1.5px; background: linear-gradient(90deg,transparent,#f9a8d4,transparent); }
+
+  .msg { font-size: 1rem; color: #555; line-height: 1.9; margin: 1rem 0; }
+  .msg strong { color: #ec4899; font-weight: 700; }
+
+  .hearts { display: flex; justify-content: center; gap: 10px; margin: 1rem 0; }
+  .heart { font-size: 1.5rem; animation: hb 1.2s ease-in-out infinite; }
+  .heart:nth-child(2){animation-delay:.2s} .heart:nth-child(3){animation-delay:.4s}
+  .heart:nth-child(4){animation-delay:.6s} .heart:nth-child(5){animation-delay:.8s}
+  @keyframes hb { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  /* ── buttons ── */
+  .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.5rem; }
+
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    padding: 13px 24px;
+    border-radius: 50px;
+    border: 2px solid;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s;
+    touch-action: manipulation;
+    min-height: 48px;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .btn:active { transform: scale(0.96); }
+
+  .btn-pink   { background: linear-gradient(135deg,#f9a8d4,#f472b6); border-color: #f472b6; color: #fff; }
+  .btn-blue   { background: linear-gradient(135deg,#bfdbfe,#93c5fd); border-color: #93c5fd; color: #1e40af; }
+  .btn-white  { background: rgba(255,255,255,0.85); border-color: #f9a8d4; color: #ec4899; }
+  .btn-purple { background: linear-gradient(135deg,#e9d5ff,#c4b5fd); border-color: #c4b5fd; color: #5b21b6; }
+
+  /* ── wish cards ── */
+  .wish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1rem 0; }
+  .wish-card {
+    border-radius: 16px; padding: 0.9rem 0.7rem;
+    font-size: 0.85rem; font-weight: 600;
+    text-align: center;
+    transition: transform .2s;
+    cursor: default;
+  }
+  .wish-card:hover { transform: scale(1.04); }
+  .wish-card .wish-icon { font-size: 1.7rem; display: block; margin-bottom: 5px; }
+  .w1 { background: linear-gradient(135deg,#fce7f3,#fbcfe8); color: #9d174d; border: 1.5px solid #f9a8d4; }
+  .w2 { background: linear-gradient(135deg,#dbeafe,#bfdbfe); color: #1e3a8a; border: 1.5px solid #93c5fd; }
+  .w3 { background: linear-gradient(135deg,#ede9fe,#ddd6fe); color: #4c1d95; border: 1.5px solid #c4b5fd; }
+  .w4 { background: linear-gradient(135deg,#dcfce7,#bbf7d0); color: #14532d; border: 1.5px solid #86efac; }
+
+  /* ── confetti ── */
+  .confetti-piece {
+    position: fixed; top: -20px; border-radius: 4px; z-index: 999;
+    animation: confettiFall linear forwards;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── dots ── */
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 1.4rem; }
+  .dot-nav { width: 10px; height: 10px; border-radius: 50%; background: #f9a8d4; opacity: 0.35; transition: opacity .3s, transform .3s; }
+  .dot-nav.active { opacity: 1; transform: scale(1.3); background: #93c5fd; }
+
+  .tag { display: inline-block; background: linear-gradient(135deg,#fbcfe8,#bfdbfe); border-radius: 50px; padding: 6px 18px; font-size: 0.82rem; font-weight: 700; color: #9d174d; margin-top: 1rem; border: 1.5px solid rgba(255,182,220,0.6); }
+
+  .balloons { font-size: 1.9rem; margin-top: 1rem; animation: sway 3s ease-in-out infinite; display: flex; justify-content: center; gap: 6px; }
+  @keyframes sway { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+
+  /* ── mobile ── */
+  @media (max-width: 420px) {
+    .title { font-size: 1.8rem; }
+    .name  { font-size: 2.2rem; }
+    .card  { padding: 2rem 1.3rem; border-radius: 22px; }
+    .emoji-big { font-size: 54px; }
+    .btn   { font-size: 0.88rem; padding: 12px 18px; }
+    .msg   { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bubbles" id="bubbles"></div>
+<div class="stars"   id="stars"></div>
+
+<!-- PAGE 1 — Accueil -->
+<div class="page" id="page1">
+  <div class="card">
+    <span class="emoji-big">🎂</span>
+    <div class="title">Happy Birthday</div>
+    <div class="name">Latifa 🩵</div>
+    <div class="divider"><div class="divider-line"></div>🌸<div class="divider-line"></div></div>
+    <p class="msg">
+      Aujourd'hui c'est ton jour spécial 🥳<br>
+      J'ai une petite surprise pour toi… clique pour découvrir ! 💕
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-pink"   onclick="goTo(2)">Lire mon message 💌</button>
+      <button class="btn btn-purple" onclick="goTo(3)">Mes vœux pour toi ✨</button>
+    </div>
+    <div class="dots">
+      <div class="dot-nav active"></div>
+      <div class="dot-nav"></div>
+      <div class="dot-nav"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 — Message -->
+<div class="page hidden" id="page2">
+  <div class="card">
+    <span class="emoji-big">💌</span>
+    <div class="title">A message</div>
+    <div class="name" style="font-size:2.1rem">just for you 🩵</div>
+    <div class="divider"><div class="divider-line"></div>🦋<div class="divider-line"></div></div>
+    <p class="msg">
+      <strong>Asmaa</strong>, I'm so grateful that I'm able to say
+      <strong>Happy Birthday</strong> to your <strong>20yo</strong> 🎉<br><br>
+      I wish you all the best in your life 🌸<br>
+      W 39ouba l 100 3am ncha'allah 🤍<br><br>
+      More and more success ncha'allah ya rabbi ✨<br><br>
+      You deserve every beautiful thing that comes your way 💕
+    </p>
+    <div class="hearts">
+      <span class="heart">🩵</span><span class="heart">💗</span><span class="heart">🩵</span>
+      <span class="heart">💗</span><span class="heart">🩵</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-white"  onclick="goTo(1)">← Back</button>
+      <button class="btn btn-purple" onclick="goTo(3)">My wishes ✨</button>
+    </div>
+    <div class="dots">
+      <div class="dot-nav"></div>
+      <div class="dot-nav active"></div>
+      <div class="dot-nav"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 — Vœux -->
+<div class="page hidden" id="page3">
+  <div class="card">
+    <span class="emoji-big">🎊</span>
+    <div class="title">My wishes</div>
+    <div class="name" style="font-size:2.1rem">for you 💗</div>
+    <div class="divider"><div class="divider-line"></div>🌟<div class="divider-line"></div></div>
+    <div class="wish-grid">
+      <div class="wish-card w1"><span class="wish-icon">💕</span>Love & happiness always</div>
+      <div class="wish-card w2"><span class="wish-icon">🎓</span>Success in everything you do</div>
+      <div class="wish-card w3"><span class="wish-icon">✨</span>All your dreams come true</div>
+      <div class="wish-card w4"><span class="wish-icon">🌸</span>Health & joy every single day</div>
+    </div>
+    <p class="msg" style="margin-top:0.6rem">
+      Happy 20th birthday <strong>Latifa</strong> 🎂<br>
+      You deserve the absolute best 🩵
+    </p>
+    <div class="balloons">🎈🎀🎊🎀🎈</div>
+    <div class="btn-row">
+      <button class="btn btn-white" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-pink"  onclick="launchConfetti()">🎉 Confetti !</button>
+      <button class="btn btn-blue"  onclick="goTo(1)">↩ Restart</button>
+    </div>
+    <div class="tag">✨ With all my love ✨</div>
+    <div class="dots">
+      <div class="dot-nav"></div>
+      <div class="dot-nav"></div>
+      <div class="dot-nav active"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* bubbles */
+  const colors = ['#f9a8d4','#93c5fd','#c4b5fd','#fdba74','#86efac','#fde68a'];
+  const bc = document.getElementById('bubbles');
+  for (let i = 0; i < 30; i++) {
+    const b = document.createElement('div'); b.className = 'bubble';
+    const s = 6 + Math.random() * 12;
+    b.style.cssText = `width:${s}px;height:${s}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*9}s;`;
+    bc.appendChild(b);
+  }
+
+  /* stars */
+  const sc = document.getElementById('stars');
+  const starArr = ['✨','⭐','🌟','💫'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div'); s.className = 'star';
+    s.textContent = starArr[Math.floor(Math.random()*starArr.length)];
+    s.style.cssText = `left:${Math.random()*95}%;top:${Math.random()*95}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*5}s;font-size:${0.8+Math.random()*0.9}rem;`;
+    sc.appendChild(s);
+  }
+
+  /* navigation */
+  function goTo(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    const t = document.getElementById('page'+n);
+    t.classList.remove('hidden');
+    const card = t.querySelector('.card');
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = 'cardIn 0.7s cubic-bezier(.22,1,.36,1) both';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* confetti */
+  function launchConfetti() {
+    const cc = ['#f472b6','#93c5fd','#c4b5fd','#fdba74','#86efac','#fde68a','#f9a8d4'];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div'); c.className = 'confetti-piece';
+      const w = 6 + Math.random()*8, h = 10 + Math.random()*12;
+      c.style.cssText = `width:${w}px;height:${h}px;background:${cc[Math.floor(Math.random()*cc.length)]};left:${Math.random()*100}%;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*0.8}s;`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
